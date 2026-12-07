@@ -24,7 +24,8 @@ function getComputerChoice(){
 }
 
 function playRound(userChoice, computerChoice){
-    let firstLetters = userChoice[0].concat(computerChoice[0]);
+    
+        let firstLetters = userChoice[0].concat(computerChoice[0]);
     if (firstLetters[0] == firstLetters[1]) {
         console.log(`Draw! \nYou: ${countHumanWins} Computer: ${countComputerWins}`);
     } else if (firstLetters == "rs" || firstLetters == "sp" || firstLetters == "pr") {
@@ -37,8 +38,21 @@ function playRound(userChoice, computerChoice){
 
 }
 function getHumanChoice(){
-    let choice = prompt("Your choice: ");
-    return choice.toLowerCase();
+        while (true) {
+        let choice = prompt("Your choice: ");
+        
+        if (choice == null) {
+            console.log("try again");
+            continue;
+        }
+        let rightChoice = choice.trim().toLowerCase();
+        if (rightChoice == "rock" || rightChoice == "paper" || rightChoice == "scissors") {
+        return rightChoice;
+    } else {
+        console.log("wrong option. you need to write `rock`, `paper` or `scissors`");
+    }
+    }
+    
 }
 function playGame(){
     console.log("Hello, it is a rock paper scissors game. so good luck! ");
@@ -50,4 +64,6 @@ function playGame(){
     if (countHumanWins> countComputerWins) console.log("You are a winner!");
     else if (countComputerWins == countHumanWins) console.log("It's a draw!");
     else console.log("Computer win a game!");
+    countComputerWins= 0;
+    countHumanWins = 0;
 }
